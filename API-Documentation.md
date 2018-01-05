@@ -1,1 +1,95 @@
-WIP
+# Overview
+The root context path for all the ICCR Restful APIs resources is `/iccr/rs`. All responses to HTTP GET operations return JSON objects. All HTTP PUT operations that update server side properties require the payload in JSON format. There are no HTTP POST operations that create new server side objects. The ICCR Restful APIs only uses HTTP POST operations as a means to initiate a longer running action that has intended side effects such as stopping or starting the IOTA IRI or downloading a new IOTA IRI version.
+
+All access of the ICCR Restful API is subject to authorization. Each request to the API must have an HTTP header entry `ICCR-API-KEY` with the value set to the value of the `iccrApiKey` property in the `iccr.properties` file. If a given HTTP request does not have an `ICCR-API-KEY` or if the `ICCR-API-KEY` header value does not match the configured value of the `iccr.properties` `iccrApiKey`, the request will be refused with an HTTP `unauthorized` status code.
+
+Usage notes:
+
+when the ICCR neighbors configuration property is updated, the updated neighbors will be automatically added to the IOTA IRI process;
+when the IOTA download operation is done, the IOTA IRI process will be automatically started after download completes;
+The ICCR's ReST API is defined by the following resource paths:
+
+# Documentation
+## ICCR configurations
+### Read ICCR Configurations in bulk
+
+Method : Get
+
+URI : `http(s)://:ip:port/ /iccr/rs/app/config`
+
+Normal Response codes : `200`
+
+Error response codes : `500, 401`
+
+Request header : `Content-Type : application/json`
+
+Response (bodies) : 
+```JSON
+{
+	"properties": [{
+		"key": "iccrPortNumber",
+		"value": "14266"
+	}, {
+		"key": "iotaPortNumber",
+		"value": "14265"
+	}, {
+		"key": "iotaDownloadLink",
+		"value": "http://85.93.93.110/iri-1.1.2.3.jar"
+	}, {
+		"key": "iotaDir",
+		"value": "/opt/iota"
+	}, {
+		"key": "iotaStartCmd",
+		"value": "java -jar IRI.jar -p"
+	}, {
+		"key": "iotaNeighborRefreshTime",
+		"value": "10"
+	}]
+}
+```
+---
+### Read ICCR Configurations individually
+
+Method : Get
+
+URI : `http(s)://:ip:port/iccr/rs/app/config/<config-name>`
+
+Normal Response codes : `200`
+
+Error response codes : `500, 401`
+
+Request header : `Content-Type : application/json`
+
+Response (bodies) : 
+```JSON
+{
+	"key": "iccrPortNumber",
+	"value": "14266"
+}
+```
+---
+### Update ICCR Configurations' value individually
+
+Method : Put
+
+URI : `http(s)://:ip:port/iccr/rs/app/config/<config-name>`
+
+Normal Response codes : `200`
+
+Error response codes : `500, 401`
+
+Request header : `Content-Type : application/json`
+
+Request body :
+```JSON
+{
+	"key": "iccrPortNumber",
+	"value": 14266
+}
+```
+
+Response body : 
+```JSON
+
+```
+---
