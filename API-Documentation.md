@@ -101,7 +101,7 @@ Response body :
 
 Method : Get
 
-URI : `http(s)://:ip:port/iccr/rs/iccr/rs/app/config/iota/nbrs`
+URI : `http(s)://:ip:port/iccr/rs/app/config/iota/nbrs`
 
 Normal Response codes : `200`
 
@@ -148,7 +148,7 @@ Response (bodies) :
 
 Method : Put
 
-URI : `http(s)://:ip:port/iccr/rs/iccr/rs/app/config/iota/nbrs
+URI : `http(s)://:ip:port/iccr/rs/app/config/iota/nbrs
 
 Normal Response codes : `200`
 
@@ -182,5 +182,70 @@ Request body :
 		"active": true
 	}]
 }
+```
+---
+## ICCR Control commands
+### Execute ICCR control commands
+
+Method : Put
+
+URI : `http(s)://:ip:port/iccr/rs/iccr/cmd/<value>
+
+Possible values: `start, stop, status, restart`
+
+Normal Response codes : `200`
+
+Error response codes : `500, 401`
+
+Request header : `Content-Type : application/json`
+
+Request body : NaN
+
+Response body : 
+```JSON
+ {
+ 	"success": true,
+ 	"msg": "process executed successfully",
+ 	"properties": [{
+ 		"key": "resultCode",
+ 		"value": "0"
+ 	}, {
+ 		"key": "restartIccr",
+ 		"value": "true"
+ 	}]
+}
+```
+---
+
+## ICCR Control commands
+### Execute IOTA IRI control commands
+
+Method : Put
+
+URI : `http(s)://:ip:port/iccr/rs/iccr/cmd/<value>
+
+Possible values: `start, stop, status, restart, delete, removeNeighbors, addNeighbors, deletedb`
+
+Normal Response codes : `200`
+
+Error response codes : `500, 401`
+
+Request header : `Content-Type : application/json`
+
+Request body : NaN
+
+Response body : 
+```JSON
+ {
+ 	"success": true,
+ 	"msg": "process executed successfully",
+ 	"properties": [{
+ 		"key": "resultCode",
+ 		"value": "0"
+ 	}, {
+ 		"key": "stopIota",
+ 		"value": "true"
+ 	}]
+ }
 ```
 ---
