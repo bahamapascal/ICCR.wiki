@@ -15,7 +15,7 @@ The ICCR's ReST API is defined by the following resource paths:
 
 Method : Get
 
-URI : `http(s)://:ip:port/ /iccr/rs/app/config`
+URI : `http(s)://:ip:port/iccr/rs/app/config`
 
 Normal Response codes : `200`
 
@@ -90,6 +90,57 @@ Request body :
 
 Response body : 
 ```JSON
+{
+    "success": true,
+    "msg": "properties updated successfully"
+}
+```
+---
 
+### Read ICCR Neighbors` Configurations in bulk
+
+Method : Get
+
+URI : `http(s)://:ip:port/iccr/rs/iccr/rs/app/config/iota/nbrs`
+
+Normal Response codes : `200`
+
+Error response codes : `500, 401`
+
+Request header : `Content-Type : application/json`
+
+Response (bodies) : 
+```JSON
+{
+	"key": "iotaNeighbors",
+	"nbrs": [{
+		"active": true,
+		"descr": "David Neighbor Node",
+		"key": "david",
+		"name": "nbr-David",
+		"uri": "udp://192.168.0.0.1:14265",
+		"numAt": 0,
+		"numIt": 0,
+		"numNt": 0
+	}, {
+		"active": true,
+		"descr": "Johan Neighbor Node",
+		"key": "johan",
+		"name": "nbr-Johan",
+		"uri": "udp://192.168.0.0.2:14265",
+		"numAt": 0,
+		"numIt": 0,
+		"numNt": 0
+	}, {
+		"active": true,
+		"descr": "Sebastian Neighbor Node",
+		"key": "sebastian",
+		"name": "nbr-sebastian",
+		"uri": "udp://192.168.0.0.3:14265",
+		"numAt": 0,
+		"numIt": 0,
+		"numNt": 0
+	}]
+}
 ```
 ---
