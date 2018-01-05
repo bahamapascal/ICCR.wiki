@@ -249,3 +249,126 @@ Response body :
  }
 ```
 ---
+
+## Read IOTA Properties
+### Read IOTA nodeinfo
+Method : Get
+
+URI : `http(s)://:ip:port/iccr/rs/iota/cmd/nodeinfo`
+
+Normal Response codes : `200`
+
+Error response codes : `500, 401`
+
+Request header : `Content-Type : application/json`
+
+Response (bodies) : 
+```JSON
+{
+	"success": true,
+	"msg": "success",
+	"content": {
+		"appName": "IRI",
+		"appVersion": "1.1.2.3",
+		"jreAvailableProcessors": 2,
+		"jreFreeMemory": 51286960,
+		"jreVersion": "1.8.0_111",
+		"jreMaxMemory": 883949568,
+		"jreTotalMemory": 60293120,
+		"latestMilestone": "999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+		"latestMilestoneIndex": 13250,
+		"latestSolidSubtangleMilestone": "999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+		"latestSolidSubtangleMilestoneIndex": 13250,
+		"neighbors": 2,
+		"packetsQueueSize": 0,
+		"time": 1485749319938,
+		"tips": 1,
+		"transactionsToRequest": 0,
+		"duration": 2
+	},
+	"properties ": [{
+		"key ": "getIotaNodeInfo ",
+		"value ": "true "
+	}]
+}
+```
+---
+
+### Read IOTA neighbors information
+Method : Get
+
+URI : `http(s)://:ip:port/iccr/rs/iota/cmd/neighbors`
+
+Normal Response codes : `200`
+
+Error response codes : `500, 401`
+
+Request header : `Content-Type : application/json`
+
+Response (bodies) : 
+```JSON
+{
+	"success": true,
+	"msg": "success",
+	"content": {
+		"neighbors": [{
+			"address ": "234.237 .239 .166: 14265 ",
+			"numberOfAllTransactions ": 0,
+			"numberOfNewTransactions ": 0,
+			"numberOfInvalidTransactions ": 0
+		}, {
+			"address ": "44.56 .171 .97: 14265 ",
+			"numberOfAllTransactions ": 0,
+			"numberOfNewTransactions ": 0,
+			"numberOfInvalidTransactions ": 0
+		}],
+		"duration ": 1
+	},
+	"properties": [{
+		"key": "getIotaNeighbors",
+		"value": "true"
+	}]
+}
+```
+---
+## Event Logs
+### Read ICCR Event logs
+
+Method : Get
+
+URI : `http(s)://:ip:port/iccr/rs/app/eventlog`
+
+Normal Response codes : `200`
+
+Error response codes : `500, 401`
+
+Request header : `Content-Type : application/json`
+
+Response (bodies) : 
+```JSON
+["2017-01-29T20:54:38.956,restart ICCR,/opt/iccr/bin/restarticcr.bash", "2017-01-29T21:09:58.515,stop,", "2017-01-29T21:09:58.515,delete IOTA,", "2017-01-29T21:54:56.885,download,http://85.93.93.110/iri-1.1.2.3.jar,/opt/iccr/download/iri-1.1.2.3.jar.20170129215453 (5476643 bytes)", "2017-01-29T21:54:56.945,install,/opt/iccr/download/iri-1.1.2.3.jar.20170129215453,/opt/iota/IRI.jar", "2017-01-29T21:54:59.06,IOTA addNeighbors"]
+```
+---
+### Read IOTA console logs
+
+Method : Get
+
+URI : `http(s)://:ip:port/iccr/rs/iota/log?fileDirection=<head/tail>`
+
+Normal Response codes : `200`
+
+Error response codes : `500, 401`
+
+Request header : `Content-Type : application/json`
+
+Response (bodies) : 
+```JSON
+{
+	"success": true,
+	"msg": "",
+	"lines": ["22:07:36.467 [main] INFO com.iota.iri.IRI - Welcome to IRI 1.1.2.3", "22:07:36.530 [main] ERROR com.iota.iri.IRI - Impossible to display logo. Charset UTF8 not supported by terminal.", "22:07:36.558 [pool-2-thread-1] INFO com.iota.iri.service.Node - Spawning Receiver Thread", "22:07:36.564 [pool-2-thread-2] INFO com.iota.iri.service.Node - Spawning Broadcaster Thread", "22:07:36.567 [pool-2-thread-3] INFO com.iota.iri.service.Node - Spawning Tips Requester Thread", "22:07:36.569 [pool-2-thread-4] INFO com.iota.iri.service.Node - Spawning Neighbor DNS Refresher Thread", "22:07:36.569 [pool-2-thread-4] INFO com.iota.iri.service.Node - Checking Neighbors' Ip...", "22:07:36.816 [main] INFO com.iota.iri.IRI - IOTA Node initialised correctly.", "22:07:38.311 [XNIO-1 task-1] INFO com.iota.iri.service.API - # 1 -> Requesting command 'addNeighbors'", "22:08:13.389 [XNIO-1 task-2] INFO com.iota.iri.service.API - # 2 -> Requesting command 'getNeighbors'"],
+	"lastFilePosition": 939,
+	"lastFileSize": 2340
+}
+```
+---
