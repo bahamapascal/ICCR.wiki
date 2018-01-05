@@ -144,3 +144,43 @@ Response (bodies) :
 }
 ```
 ---
+### Update ICCR Configurations' value individually
+
+Method : Put
+
+URI : `http(s)://:ip:port/iccr/rs/iccr/rs/app/config/iota/nbrs
+
+Normal Response codes : `200`
+
+Error response codes : `500, 401`
+
+Request header : `Content-Type : application/json`
+
+Request body :
+```JSON
+{
+	"key": "iccrPortNumber",
+	"value": 14266
+}
+```
+
+Request body : 
+```JSON
+{
+	"key": "iotaNeighbors",
+	"nbrs": [{
+		"key": "do1",
+		"name": "do1",
+		"descr": "do1",
+		"uri": "udp://123.237.239.166:14265",
+		"active": true
+	}, {
+		"key": "do2",
+		"name": "do2",
+		"descr": "do2",
+		"uri": "udp://44.56.171.97:14265",
+		"active": true
+	}]
+}
+```
+---
