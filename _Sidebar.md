@@ -1,4 +1,4 @@
-# ICCR Documentation
+# ICCR Docs
 [[Overview]]
 
 [[Configurations]]
