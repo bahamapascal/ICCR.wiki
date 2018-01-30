@@ -1,3 +1,7 @@
+# Installation guide
+
+[[Step by step installation guide (Linux)]]
+
 # ICCR Docs
 
 [[Home]]
